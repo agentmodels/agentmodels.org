@@ -1,270 +1,890 @@
+/* Loaded after the vendored styles of KaTeX, the editor and the drawings. */
+
+:root {
+    color-scheme: light dark;
+    --page: #fdfcfa;
+    --ink: #1f1f1e;
+    --muted: #6b6963;
+    --line: #e3e0d8;
+    --quiet: #f4f2ec;
+    --link: #0b57c4;
+    --mark: #e9f0fb;
+    --code: #fbfaf7;
+    --keyword: #7a3e9d;
+    --number: #116644;
+    --string: #a5411c;
+    --definition: #0b57c4;
+    --comment: #7a7870;
+    --edited: #b3701a;
+    --serif: Merriweather, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --header: 52px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #1d1d1c;
+        --ink: #dcd9d1;
+        --muted: #9c998f;
+        --line: #393834;
+        --quiet: #282825;
+        --link: #8ab4f3;
+        --mark: #2a3444;
+        --code: #242422;
+        --keyword: #c79bea;
+        --number: #7fcfa4;
+        --string: #e39b78;
+        --definition: #8ab4f3;
+        --comment: #8d8a80;
+        --edited: #e0a04c;
+    }
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* The editor and the drawings measure themselves with content-box. */
+.wpedit *, .wpedit *::before, .wpedit *::after, .katex * {
+    box-sizing: content-box;
+}
+
 html {
-    font-family: Merriweather, Georgia, 'Times New Roman', serif;
-    color: #fff;
-    background-color: #333333;    
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--page);
+    scroll-padding-top: calc(var(--header) + 20px);
+    -webkit-text-size-adjust: 100%;
 }
 
+/* !important: editor.html also loads webppl-homepage.css, which pads the body. */
 body {
-    /* The fixes here are required since we include webppl.org/homepage.css at editor.html. */
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    margin: 0;
+    padding: 0 !important;
 }
 
-h1 {
-    font-size: 160%;
-    color: #444;
-    margin: 1em 0 1.5em 0;
+a {
+    color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
-h2 {
-    font-size: 140%;
-    margin: 1.5em 0 1em 0;
+a:focus-visible, button:focus-visible, .wpedit button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
 }
 
-h3 {
-    font-size: 120%;
-    margin: 1.5em 0 1em 0;
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    left: 12px;
+    top: 12px;
+    z-index: 300;
+    padding: 6px 10px;
+    background: var(--page);
+}
+
+
+/* Header */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: var(--header);
+    padding: 0 24px;
+    background: var(--page);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--sans);
 }
 
 .site-title {
-    display: block;
-    font-size: 120%;
-    color: #eee;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
     text-decoration: none;
-    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-a.site-title:hover {
-    text-decoration: underline
-}
-
-a.chapter-link {
-    color: #095AD3;
-}
-
-.page-content-wrapper {
-    background-color: #fff;
-    overflow: visible;
-}
-
-.page-content {
-    line-height: 23px;
-    padding: 40px;
-    background-color: #fff;
-    color: #000;
-    min-height: 500px;
-    max-width: 650px;
-    margin-right: auto;
-    margin-left: auto;
-    overflow: visible;
-}
-
-/* Increase max-height of editor so that we can show bigger gridworlds */
-
-.page-content .wpedit .result {
-    max-height: 1200px;
-}
-
-/* Prettier editor buttons */
-
-.wpedit button {
-    height: 26px !important;
-    padding: 0em 1em !important;
-    background-color: #e0e0e0 !important;
-    background-image: linear-gradient(to bottom,#fff 0,#e0e0e0 100%);
-    border-radius: 4px;
-    border: 1px solid rgb(204,204,204) !important;
-    font-size: 12px !important;
-}
-
-.wpedit button:hover {
-    background-color: #d0d0d0;
-}
-
-.wpedit button:active {
-    background-image: none;
-}
-
-/* Make errors less jarring */
-
-.page-content .wpedit .result pre.error {
-    color: red;
-    background-color: #fff;
-}
-
-/* Decrease line-height a bit, add padding to code and result box */
-
-.page-content .CodeMirror-lines, .page-content .wpedit .result {
-    padding: 5px;
-    line-height: 18px;
-}
-
-
-.page-content .wpedit .result pre {
-    font-size: 12px;
-    margin: 5px;
-}
-
-.page-content > p > img {
-    display: block;
-    margin: auto;
-    padding: 20px;
-}
-
-a.ref, .abstract-links a {
-    text-decoration: none;
-    color: #000;
-}
-
-a.ref:visited:hover, .abstract-links a:visited:hover {
-    color: rgb(85, 26, 139);
-}
-
-a.ref:hover, .abstract-links a:hover {
-    color: rgb(0, 0, 238);
+.site-title:hover {
     text-decoration: underline;
 }
 
-ol li {
-    list-style-type: upper-roman
-}
-ol li ol li {
-    list-style-type: decimal;
-}
-
-header, footer {
-    padding: 30px;
-}
-
-div#authors {
-    text-align: center;
-    background-color: hsla(186,8%,90%,1);
-    padding-top: 10px;
-    padding-bottom: 10px;
-    font-size: 13px;
-    color: #666;
-}
-
-div#authors a, div#authors a:hover, div#authors a:visited {
-    color: #666;
-}
-
-div#authors a, div#authors a:visited {
-    text-decoration: none;
-}
-
-div#authors a:hover {
-    text-decoration: underline;
-}
-
-pre#bibtex {
+#contents-toggle {
     display: none;
-    white-space: pre-wrap;
 }
 
-img#cover {
-    width: 400px;
-    margin-left: auto;
-    margin-right: auto;
-    display: block;
-    margin-top: -40px;
+
+/* Contents and text */
+
+.book {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
 }
 
-div#footnotebubble {
-    background-color: hsla(186,8%,90%,1);
-    width: 500px;
-    padding: 1em;
-    color: #666;
-    border: 1px solid #666;
+.contents {
+    position: sticky;
+    top: var(--header);
+    align-self: start;
+    height: calc(100vh - var(--header));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px 16px 60px 24px;
+    border-right: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.4;
 }
 
-div#footnotebubble p {
+.contents ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contents li {
     margin: 0;
 }
 
-footer {
-    font-size: 80%;
-    text-align: center;
+.contents .part {
+    margin-top: 10px;
 }
 
-footer a {
-    color: #bbb
+.contents a {
+    position: relative;
+    display: block;
+    padding: 5px 8px 5px 36px;
+    border-radius: 5px;
+    color: var(--muted);
+    text-decoration: none;
 }
 
-.editor-panel-body h1 {
-    line-height: 1.5em;
+.contents .part > a, .contents > ol > li:first-child > a {
+    color: var(--ink);
 }
 
-div#file-buttons {
-    display: inline;
-    padding-left: 0;
+.contents .part > a {
+    font-weight: 600;
 }
 
-.editor-panel-body a {
-    color: #095AD3;
+.contents a:hover {
+    color: var(--ink);
+    background: var(--quiet);
 }
 
-.editor-panel-body h2, .editor-panel-body h3 {
-    margin-top: 2em;
+.contents .number {
+    position: absolute;
+    left: 8px;
+    color: var(--muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
 }
 
-/* Keep images (many have fixed inline widths) inside the content column */
+.contents [aria-current="page"], .contents .part > [aria-current="page"] {
+    color: var(--ink);
+    background: var(--mark);
+}
+
+.contents .sections {
+    margin: 4px 0 8px 36px;
+    border-left: 1px solid var(--line);
+}
+
+.contents .sections a {
+    margin-left: -1px;
+    padding: 4px 8px 4px 12px;
+    border-left: 2px solid transparent;
+    border-radius: 0 5px 5px 0;
+    font-size: 13px;
+}
+
+.contents .sections .deeper a {
+    padding-left: 24px;
+}
+
+.contents .sections [aria-current="location"] {
+    border-left-color: var(--link);
+    color: var(--ink);
+}
+
+.page-content {
+    width: 100%;
+    max-width: 780px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 28px 40px 60px;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.35;
+    text-wrap: balance;
+}
+
+h1 {
+    margin: 0.6em 0 1.1em;
+    font-size: 30px;
+}
+
+h2 {
+    margin: 2.2em 0 0.8em;
+    font-size: 23px;
+}
+
+h3 {
+    margin: 2em 0 0.8em;
+    font-size: 18px;
+}
+
+.heading-link {
+    margin-left: 0.4em;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-weight: 400;
+    text-decoration: none;
+    opacity: 0;
+}
+
+:is(h2, h3):hover .heading-link, .heading-link:focus-visible {
+    opacity: 1;
+}
+
+.page-content li {
+    margin: 0.3em 0;
+}
+
+.page-content blockquote {
+    margin: 1.2em 0;
+    padding: 2px 20px;
+    border-left: 3px solid var(--line);
+}
+
+.page-content :not(pre) > code {
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    background: var(--quiet);
+    font-family: var(--mono);
+    font-size: 0.86em;
+}
+
+.page-content table {
+    border-collapse: collapse;
+}
 
 .page-content img {
     max-width: 100%;
     height: auto;
 }
 
-/* Previous/next chapter navigation */
+/* The figures are black on transparent. */
+.page-content p > img, .page-content p > a > img {
+    display: block;
+    margin: 28px auto;
+}
+
+.katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+}
+
+.katex {
+    font-size: 1.12em;
+}
+
+a.ref, .abstract-links a {
+    color: inherit;
+    text-decoration-color: var(--muted);
+}
+
+a.ref:hover, .abstract-links a:hover {
+    color: var(--link);
+}
+
+.footnotes {
+    margin-top: 3em;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footnote-bubble {
+    position: absolute;
+    z-index: 150;
+    width: 440px;
+    max-width: calc(100vw - 24px);
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--page);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.16);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footnote-bubble p {
+    margin: 0;
+}
+
+
+/* Previous and next chapter */
 
 nav.chapter-nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 2em;
-    margin-top: 3em;
-    padding-top: 1.5em;
-    border-top: 1px solid #ddd;
-    font-size: 90%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4em;
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.4;
 }
 
 nav.chapter-nav a {
-    color: #095AD3;
+    display: block;
+    height: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
     text-decoration: none;
 }
 
 nav.chapter-nav a:hover {
-    text-decoration: underline;
+    border-color: var(--link);
+    color: var(--link);
 }
 
 nav.chapter-nav .chapter-nav-next {
     text-align: right;
 }
 
-/* Keyboard focus visibility */
-
-a:focus-visible, button:focus-visible {
-    outline: 2px solid #095AD3;
-    outline-offset: 2px;
+.site-footer {
+    padding: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    text-align: center;
 }
 
-/* Small screens */
+.site-footer a {
+    color: inherit;
+}
 
-@media (max-width: 600px) {
-    .page-content {
-        padding: 20px;
+.site-footer p {
+    margin: 6px 0;
+}
+
+
+/* Code boxes. Until the editor has loaded, <pre> looks like it. */
+
+.page-content pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.page-content pre.highlight, pre#bibtex {
+    margin: 0;
+    padding: 9px 12px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--code);
+}
+
+.code-box, .highlighter-rouge:has(pre) {
+    position: relative;
+    margin: 24px 0 28px;
+}
+
+/* The row of the run button, kept free while the editor loads. */
+.highlighter-rouge:has(pre.highlight) {
+    padding-bottom: 42px;
+}
+
+.code-box.linked .CodeMirror {
+    border-color: var(--link);
+}
+
+.page-content .wpedit {
+    font-family: var(--mono);
+}
+
+.page-content .wpedit .CodeMirror {
+    max-height: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--code);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.page-content .wpedit .CodeMirror-focused {
+    border-color: var(--link);
+}
+
+.page-content .CodeMirror-lines {
+    padding: 9px 0;
+}
+
+.page-content .CodeMirror pre {
+    padding: 0 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.page-content .CodeMirror-cursor {
+    border-left-color: var(--ink);
+}
+
+.page-content .CodeMirror-selected, .page-content .CodeMirror-focused .CodeMirror-selected {
+    background: var(--mark);
+}
+
+.page-content .cm-s-default .cm-keyword { color: var(--keyword); }
+.page-content .cm-s-default .cm-number, .page-content .cm-s-default .cm-atom { color: var(--number); }
+.page-content .cm-s-default .cm-string, .page-content .cm-s-default .cm-string-2 { color: var(--string); }
+.page-content .cm-s-default .cm-def { color: var(--definition); }
+.page-content .cm-s-default .cm-comment { color: var(--comment); }
+.page-content .cm-s-default .cm-variable-2, .page-content .cm-s-default .cm-property { color: var(--ink); }
+
+.page-content .wpedit .CodeMirror-foldmarker {
+    border: 1px solid var(--line);
+    background: var(--quiet);
+    color: var(--muted);
+    text-shadow: none;
+}
+
+.page-content .wpedit button, .box-tools button {
+    min-width: 0;
+    height: 28px;
+    margin: 8px 0 0;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--quiet);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.page-content .wpedit button.run {
+    min-width: 64px;
+}
+
+.page-content .wpedit button:hover, .box-tools button:hover {
+    border-color: var(--muted);
+}
+
+.page-content .wpedit button:disabled {
+    color: var(--muted);
+}
+
+.page-content .wpedit .cancel {
+    margin-left: 6px;
+}
+
+.page-content .wpedit .drawerButton, .page-content .wpedit .clearButton {
+    border-color: transparent;
+    background: none;
+    color: var(--muted);
+}
+
+.page-content .wpedit .drawerButton {
+    padding: 0 8px;
+    font-size: 10px;
+}
+
+.page-content .wpedit .clearButton {
+    margin: 0;
+    padding: 0 8px;
+}
+
+.wpedit .meta {
+    margin: 8px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.box-tools {
+    position: absolute;
+    top: var(--tools-top, auto);
+    right: 34px;
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-family: var(--sans);
+    opacity: 0;
+    transition: opacity 0.12s;
+}
+
+/* Quiet until wanted; always there for changed code and where nothing hovers. */
+.code-box:hover .box-tools, .code-box:focus-within .box-tools,
+.code-box.edited .box-tools, .code-box.linked .box-tools {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .box-tools {
+        opacity: 1;
+    }
+}
+
+.box-tools button {
+    padding: 0 8px;
+    border-color: transparent;
+    background: none;
+    color: var(--muted);
+}
+
+.box-tools button:hover {
+    color: var(--link);
+}
+
+.box-tools .note {
+    margin-right: 6px;
+    color: var(--edited);
+    font-size: 13px;
+}
+
+.code-box.edited .CodeMirror {
+    border-left: 3px solid var(--edited);
+}
+
+/* Results stay on white: the drawings are black on transparent. */
+.page-content .wpedit .result {
+    max-height: 1200px;
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: #1f1f1e;
+    color-scheme: light;
+    line-height: 1.45;
+}
+
+.page-content .wpedit .result pre {
+    margin: 3px 0;
+    font-size: 12.5px;
+    word-break: break-word;
+}
+
+.page-content .wpedit .result pre.error {
+    color: #b3261e;
+}
+
+.page-content .wpedit .result .clearButton {
+    color: #a09d94;
+}
+
+
+.page-content .wpedit .result canvas, .page-content .wpedit .result svg {
+    max-width: 100%;
+}
+
+.page-content .wpedit .result canvas {
+    height: auto !important;
+}
+
+
+/* First page */
+
+.home .page-content {
+    max-width: 860px;
+}
+
+img#cover {
+    float: right;
+    width: 300px;
+    max-width: 42%;
+    margin: 14px 0 12px 28px;
+    mix-blend-mode: multiply;  /* the picture has a white background */
+}
+
+.toc {
+    clear: both;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.toc li {
+    margin: 0;
+}
+
+.toc a, .toc .stub {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.toc a:hover {
+    background: var(--quiet);
+}
+
+.toc .part {
+    margin-top: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+}
+
+.toc .sub {
+    margin-left: 34px;
+}
+
+.toc .number {
+    color: var(--muted);
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+}
+
+.toc .title {
+    font-weight: 700;
+}
+
+.toc .sub .title {
+    font-weight: 400;
+}
+
+.toc .about {
+    grid-column: 2;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#bibtex {
+    white-space: pre-wrap;
+}
+
+.bibtex summary {
+    display: inline-block;
+    color: var(--link);
+    font-family: var(--sans);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+/* Interactive editor (editor.html), on top of webppl-homepage.css */
+
+.editor-panel-body {
+    line-height: 1.5;
+}
+
+.editor-panel-body #editorControls button, .editor-panel-body #file-buttons button,
+.editor-panel-body #fileSelector select {
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--quiet);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.editor-panel-body #fileSelector {
+    font-family: var(--sans);
+    font-size: 14px;
+}
+
+.editor-panel-body #file-buttons {
+    display: inline;
+    padding-left: 0;
+}
+
+.editor-panel-body #editorControls {
+    margin-bottom: 14px;
+}
+
+.editor-panel-body #editorBlocks {
+    clear: both;
+    padding-top: 8px;
+}
+
+.editor-panel-body .wpedit button.run, .editor-panel-body .wpedit button.cancel {
+    border-color: var(--line) !important;
+    background: var(--quiet) !important;
+}
+
+.editor-panel-body .wpedit .drawerButton {
+    border-color: transparent !important;
+    background: none !important;
+}
+
+#reactEditor .wpedit .CodeMirror {
+    border-color: var(--line);
+}
+
+.editor-panel-body .editorBlock > button {
+    color: var(--ink);
+}
+
+.editor-panel-body .editorBlock textarea, .editor-panel-body textarea#editorMarkdown {
+    background: transparent;
+    color: var(--ink);
+}
+
+
+/* Narrow screens: the contents are a drawer */
+
+@media (max-width: 1040px) {
+    .book {
+        display: block;
     }
 
-    header, footer {
-        padding: 20px;
+    #contents-toggle:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        margin-left: -8px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: none;
+        color: var(--ink);
+        font: 500 14px var(--sans);
+        cursor: pointer;
+    }
+
+    .contents {
+        position: fixed;
+        inset: var(--header) auto 0 0;
+        z-index: 190;
+        width: min(340px, 88vw);
+        height: auto;
+        background: var(--page);
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 0.18s, visibility 0.18s;
+    }
+
+    .contents a {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .contents-open .contents {
+        visibility: visible;
+        transform: none;
+        box-shadow: 0 0 0 100vw rgb(0 0 0 / 0.35);
+    }
+
+    .contents-open {
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        gap: 12px;
+        padding: 0 16px;
+    }
+
+    /* The title is right below. */
+    .home .site-title {
+        display: none;
+    }
+
+    .site-title {
+        font-size: 13px;
+        line-height: 1.3;
+        white-space: normal;
+    }
+
+    .page-content {
+        padding: 12px 16px 40px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
     }
 
     img#cover {
-        width: 100%;
-        max-width: 400px;
+        float: none;
+        display: block;
+        width: 220px;
+        max-width: 70%;
+        margin: 8px auto 0;
     }
 
-    div#footnotebubble {
-        width: auto;
-        max-width: 90vw;
+    .toc .sub {
+        margin-left: 0;
+    }
+
+    .toc a, .toc .stub {
+        padding-inline: 4px;
+    }
+
+    .box-tools {
+        right: 28px;
+    }
+
+    .box-tools button {
+        padding: 0 6px;
+    }
+
+    .box-tools .note {
+        display: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .page-content p > img, .page-content p > a > img {
+        padding: 14px;
+        border-radius: 6px;
+        background: #fff;
+    }
+
+    img#cover {
+        border-radius: 6px;
+        mix-blend-mode: normal;
+        filter: brightness(0.85);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contents, .box-tools {
+        transition: none;
+    }
+}
+
+@media print {
+    .site-header, .contents, .box-tools, .chapter-nav, .wpedit button, .heading-link {
+        display: none !important;
+    }
+
+    .book {
+        display: block;
     }
 }

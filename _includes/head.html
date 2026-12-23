@@ -18,34 +18,38 @@
   <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | prepend: site.baseurl }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | prepend: site.baseurl }}">
 
-  <link rel="stylesheet" href="{{ '/assets/vendor/pure-0.6.0.min.css' | prepend: site.baseurl }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdfcfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1d1c" media="(prefers-color-scheme: dark)">
+
   <link rel="stylesheet" href="{{ '/assets/vendor/merriweather/merriweather.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/assets/vendor/katex/katex.min.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/assets/vendor/webppl-editor-1.0.5.css' | prepend: site.baseurl }}">
   <link rel="stylesheet" href="{{ '/assets/vendor/webppl-viz-0.7.10.css' | prepend: site.baseurl }}">
+  {% for stylesheet in page.custom_css %}
+  <link rel="stylesheet" href="{{ stylesheet }}">
+  {% endfor %}
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | prepend: site.baseurl }}">
 
-  <script src="{{ '/assets/vendor/jquery-3.7.1.min.js' | prepend: site.baseurl }}"></script>
-  <script src="{{ '/assets/vendor/katex/katex.min.js' | prepend: site.baseurl }}"></script>
-  <script src="{{ '/assets/vendor/katex/auto-render.min.js' | prepend: site.baseurl }}"></script>
-  <script src="{{ '/assets/js/parse-bibtex.js' | prepend: site.baseurl }}"></script>
-  <script src="{{ '/assets/js/main.js' | prepend: site.baseurl }}"></script>
-
-  <script src="{{ '/assets/vendor/webppl-editor-1.0.5.js' | prepend: site.baseurl }}"></script>
-  <script src="{{ '/assets/vendor/webppl-viz-818a17e.js' | prepend: site.baseurl }}"></script>
-
-  <script src="{{ '/assets/js/webppl.min.js' | prepend: site.baseurl }}" defer async></script>
-
-  {% if page.custom_css %}
-    {% for stylesheet in page.custom_css %}
-    <link rel="stylesheet" href="{{ stylesheet }}" media="screen" type="text/css">
-    {% endfor %}
-  {% endif %}
-
+  {% comment %}
+    Everything is deferred, so the text shows first. The order matters:
+    book.js (citations, math, contents) runs before the megabytes of the
+    editor, the drawing library and WebPPL.
+  {% endcomment %}
+  <script defer src="{{ '/assets/vendor/katex/katex.min.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/vendor/katex/auto-render.min.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/js/parse-bibtex.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/js/book.js' | prepend: site.baseurl }}"></script>
   {% if page.custom_js %}
-    {% for js_file in page.custom_js %}
-    <script src='{{ js_file }}' type="text/javascript"></script>
-    {% endfor %}
+  {% for js_file in page.custom_js %}
+  <script defer src="{{ js_file }}"></script>
+  {% endfor %}
+  <script defer src="{{ '/assets/js/webppl.min.js' | prepend: site.baseurl }}"></script>
+  {% elsif page.layout == 'chapter' %}
+  <script defer src="{{ '/assets/vendor/webppl-editor-1.0.5.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/js/code-boxes.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/vendor/webppl-viz-818a17e.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/js/webppl.min.js' | prepend: site.baseurl }}"></script>
   {% endif %}
 
 </head>

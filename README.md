@@ -21,13 +21,21 @@ bundle exec jekyll serve
 
 Either way, the site is served at <http://localhost:4000>.
 
+Before pushing, run `scripts/check`: it builds the site, checks its links, runs every code box of the book and tries what a reader can do (kept edits, links, contents, the editor), in about a minute. It needs [uv](https://docs.astral.sh/uv/) and Chrome.
+
 ## How the site works
 
-- **Chapters** live in `chapters/*.md` (Jekyll/kramdown Markdown, front matter sets title, description, and chapter order via filename). Pages with `status: stub` appear unlinked in the table of contents.
-- **Code boxes**: every `~~~~` fenced block is turned into an editable, runnable WebPPL editor in the browser (`wpEditor.setup` in `assets/js/main.js`).
-- **Math** is written as kramdown `$$...$$` and rendered client-side with KaTeX (auto-render finds the `\(...\)` / `\[...\]` delimiters kramdown emits).
-- **Citations**: markers like `refp:key`, `reft:key`, and `cite:key` in the text are resolved client-side against `bibliography.bib`.
-- **Vendored assets**: all third-party JS/CSS/fonts (jQuery, KaTeX, Pure, Merriweather, the WebPPL editor and viz bundles) are checked in under `assets/vendor/` — the site has no runtime dependencies on external CDNs.
+- **Chapters** live in `chapters/*.md` (Jekyll/kramdown Markdown). The front matter sets title and description, the file name sets the order. Chapters with `is_section: true` count 1, 2, 3, the others 3.1, 3.2, as the text refers to them. `hidden: true` and `status: stub` keep a page out of the contents.
+- **Contents** (`_includes/contents.html`) stay beside the text; on narrow screens they are a drawer. `assets/js/book.js` adds the sections of the open chapter and marks the one being read.
+- **Code boxes** (`assets/js/code-boxes.js`): every `~~~~` fenced block becomes an editable WebPPL editor.
+    - Boxes run by themselves, one at a time, shortly before they scroll into view. Code containing `???` is an exercise and waits for "run".
+    - A reader's changes stay in their browser until "reset". When the book's code of a box changes, old edits of it are ignored.
+    - "copy link" makes a link that carries the changed code. Code from a link never runs unasked.
+    - "open in editor" puts the code into a file of the interactive editor (`editor.md`, `assets/js/editor-page.js`).
+- **Math** is written as kramdown `$$...$$` and rendered by KaTeX in the browser.
+- **Citations**: `refp:key`, `reft:key` and `cite:key` in the text are resolved in the browser against `bibliography.bib`.
+- **Scripts** are deferred, so the text shows before the 1.3 MB (compressed) of editor, drawings and WebPPL arrive. Their order in `_includes/head.html` matters.
+- **Vendored assets**: all third-party JS, CSS and fonts (KaTeX, Merriweather, the WebPPL editor and viz bundles) are checked in under `assets/vendor/`. The site has no runtime dependencies on external CDNs.
 
 ## The WebPPL bundle (intentionally frozen)
 
@@ -35,12 +43,20 @@ Either way, the site is served at <http://localhost:4000>.
 
 If you ever need to regenerate it, the historical recipe is in `scripts/update-webppl` (uses the dependencies pinned in `package.json`); expect to need an old Node version.
 
-## Local patches to the vendored editor
+## Local patches to the vendored bundles
 
-`assets/vendor/webppl-editor-1.0.5.js` is the upstream webppl-editor 1.0.5 build with two local fixes, each marked `PATCHED (agentmodels.org)`. Keep both if you ever replace or rebuild the editor:
+Each is marked `PATCHED (agentmodels.org)`. Keep them if you ever replace or rebuild the bundles.
 
-1. **Trampoline resumption** ([#41](https://github.com/agentmodels/agentmodels.org/issues/41)). The editor used to set `global.resumeTrampoline = prepared.runner`. The bundled WebPPL sets `resumeTrampoline` itself inside `prepare()` and no longer returns `prepared.runner`, so that line overwrote it with `undefined` and code boxes that call `viz()` never finished. The editor now assigns it only when `prepared.runner` exists.
-2. **Mounting in hidden tabs**. Editors mount inside a `requestAnimationFrame` callback, and browsers don't fire those in background tabs, so a chapter opened in a background tab (or prerendered, or loaded by headless Chrome) kept its plain `<pre>` blocks. When `document.hidden` is true the editor now mounts with `setTimeout` instead.
+In `assets/vendor/webppl-editor-1.0.5.js`, the upstream webppl-editor 1.0.5 build:
+
+1. **Trampoline resumption** ([#41](https://github.com/agentmodels/agentmodels.org/issues/41)). The editor used to set `global.resumeTrampoline = prepared.runner`. The bundled WebPPL sets `resumeTrampoline` itself inside `prepare()` and no longer returns `prepared.runner`, so that line overwrote it with `undefined` and code boxes that call `viz()` never finished. The editor assigns it only when `prepared.runner` exists.
+2. **Mounting in hidden tabs**. Editors mount inside a `requestAnimationFrame` callback, and browsers don't fire those in background tabs, so a chapter opened in a background tab (or prerendered, or loaded by headless Chrome) kept its plain `<pre>` blocks. When `document.hidden` is true the editor mounts with `setTimeout` instead.
+
+3. **Typing while a box redraws**. The bundled react-codemirror wrote the text it had at the last redraw back into the editor, so keys pressed since then were lost. The editor's own text is never overwritten.
+
+In `assets/vendor/webppl-homepage.js`, the interactive editor (it bundles its own copies of the editor and of viz, so `editor.html` loads neither of the others), has patch 3 too, and:
+
+4. **Code from a chapter**. It calls `window.addSentFile` after setting up its files, which takes in what "open in editor" sent.
 
 ## Deployment
 
@@ -54,13 +70,13 @@ index.md         Landing page and table of contents
 editor.md        Interactive WebPPL editor page
 bibliography.bib Citations, rendered client-side
 assets/css       Site stylesheet
-assets/js        Site JS + frozen WebPPL bundle
+assets/js        book.js (text), code-boxes.js, editor-page.js, frozen WebPPL bundle
 assets/vendor    Vendored third-party assets
 assets/img       Figures
 assets/tex       LaTeX sources for some figures
 _layouts, _includes  Jekyll templates
 notes/, scratch/ Old planning notes (not published)
-scripts/         WebPPL bundle rebuild scripts and a codebox extraction script
-                 (generate-codebox-scrips.py), none used by the site build
+scripts/         check (the gate, with check_pages.py and check_codeboxes.py) and the
+                 WebPPL bundle rebuild scripts, none used by the site build
 docker-compose.yml  Local Jekyll server (docker compose up)
 ~~~~

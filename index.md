@@ -3,9 +3,9 @@ layout: default
 title: "Modeling Agents with Probabilistic Programs"
 ---
 
-<img src="/assets/img/maze.png" id="cover" />
+<h1>Modeling Agents with Probabilistic Programs</h1>
 
-## Modeling Agents with Probabilistic Programs
+<img src="/assets/img/maze.png" id="cover" alt="" width="1300" height="848" />
 
 This book describes and implements models of rational agents for (PO)MDPs and Reinforcement Learning. One motivation is to create richer models of human planning, which capture human biases and bounded rationality. 
 
@@ -18,34 +18,23 @@ For more information about this project, contact [Owain Evans](https://owainevan
 
 ### Table of contents
 
-{% assign sorted_pages = site.pages | sort:"name" %}
-
-{% for p in sorted_pages %}
-    {% if p.hidden %}
-    {% else %}
-        {% if p.layout == 'chapter' %}
-            {% if p.is_section %}
-                {% if p.status == 'stub' %}
-1. **{{ p.title }}**<br>{% else %}
-1. **<a class="chapter-link" href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a>**<br>{% endif %}
-        <em>{{ p.description }}</em>
-            {% else %}
-                {% if p.status == 'stub' %}
-    1. **{{ p.title }}**<br>{% else %}
-    1. **<a class="chapter-link" href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a>**<br>{% endif %}
-            <em>{{ p.description }}</em>        
-            {% endif %}
-        {% endif %}
-    {% endif %}
-{% endfor %}
+<ol class="toc">
+{% assign sorted_pages = site.pages | sort: "name" %}
+{% assign part = 0 %}{% assign sub = 0 %}
+{% for p in sorted_pages %}{% if p.layout == 'chapter' and p.hidden != true and p.status != 'stub' %}
+{% if p.is_section %}{% assign part = part | plus: 1 %}{% assign sub = 0 %}{% assign number = part %}{% else %}{% assign sub = sub | plus: 1 %}{% assign number = part | append: '.' | append: sub %}{% endif %}
+<li class="{% if p.is_section %}part{% else %}sub{% endif %}"><a href="{{ site.baseurl }}{{ p.url }}"><span class="number">{{ number }}</span><span class="title">{{ p.title }}</span><span class="about">{{ p.description }}</span></a></li>
+{% endif %}{% endfor %}
+</ol>
 
 
 ### Citation
 
 Please cite this book as:
 
-Owain Evans, Andreas Stuhlmüller, John Salvatier, and Daniel Filan (electronic). *Modeling Agents with Probabilistic Programs.* Retrieved <span class="date"></span> from `https://agentmodels.org`. <a id="toggle-bibtex" href="#" onClick="javascript:$('#bibtex').toggle();return false">[bibtex]</a>
+Owain Evans, Andreas Stuhlmüller, John Salvatier, and Daniel Filan (electronic). *Modeling Agents with Probabilistic Programs.* Retrieved <span class="date"></span> from `https://agentmodels.org`.
 
+<details class="bibtex"><summary>bibtex</summary>
 <pre id="bibtex">
 @misc{agentmodels,
   title = {% raw %}{{Modeling Agents with Probabilistic Programs}}{% endraw %},
@@ -55,6 +44,7 @@ Owain Evans, Andreas Stuhlmüller, John Salvatier, and Daniel Filan (electronic)
   note = {Accessed: <span class="date"></span>}
 }
 </pre>
+</details>
 
 
 ### Open source

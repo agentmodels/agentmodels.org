@@ -441,7 +441,7 @@ var model = function() {
 
 var dist = Infer({ 
   model,
-  method: ‘MCMC',
+  method: 'MCMC',
   samples: 100000,
   burn: 1000
 });

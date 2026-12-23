@@ -21061,9 +21061,9 @@ var CodeMirror = React.createClass({
 		}
 	},
 	componentWillReceiveProps: debounce(function (nextProps) {
-		if (this.codeMirror && nextProps.value !== undefined && this.codeMirror.getValue() != nextProps.value) {
-			this.codeMirror.setValue(nextProps.value);
-		}
+		// PATCHED (agentmodels.org): it also set the text to nextProps.value here.
+		// That is the text from when the box last redrew, so whatever was typed
+		// since then was lost. The editor holds the only true text.
 		if (typeof nextProps.options === 'object') {
 			for (var optionName in nextProps.options) {
 				if (nextProps.options.hasOwnProperty(optionName)) {

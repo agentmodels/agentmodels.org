@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
   {% include head.html %}
 
-  <body>
+  <body{% if page.url == '/' or page.url == '/index.html' %} class="home"{% endif %}>
 
     {% include header.html %}
 
-    <div class="page-content-wrapper">
-      <div class="page-content">
+    <div class="book">
+      {% include contents.html %}
+      <main class="page-content" id="main">
         {{ content }}
-      </div>
+      </main>
     </div>
 
     {% include footer.html %}

@@ -1,0 +1,28 @@
+#!/bin/bash
+# The gate: build the site, check its links, run every code box and try what a
+# reader can do. Needs Ruby 3.x with the bundle installed, uv and Chrome.
+# PORT (default 4010) serves the build while the checks run.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+port="${PORT:-4010}"
+site="$(mktemp -d)"
+
+bundle exec jekyll build -q -d "$site"
+# A longer queue than http.server's own: a page asks for 15 files at once.
+python3 - "$port" "$site" >/dev/null 2>&1 <<'PY' &
+import functools, http.server, sys
+http.server.ThreadingHTTPServer.request_queue_size = 128
+handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=sys.argv[2])
+http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), handler).serve_forever()
+PY
+server=$!
+trap 'kill "$server"' EXIT
+
+run() { "$@" & pids+=($!); }
+pids=()
+run bundle exec htmlproofer "$site" --disable-external --no-enforce-https --allow-missing-href --checks Links
+run uv run -q --with playwright python3 scripts/check_pages.py "http://127.0.0.1:$port"
+run uv run -q --with playwright python3 scripts/check_codeboxes.py "http://127.0.0.1:$port"
+failed=0
+for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+exit "$failed"
