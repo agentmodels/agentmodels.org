@@ -64,6 +64,8 @@ In `assets/vendor/webppl-homepage.js`, the interactive editor (it bundles its ow
 
 The site is published with GitHub Pages from the `gh-pages` branch — pushing to `gh-pages` deploys. The `Gemfile` pins the [`github-pages`](https://pages.github.com/versions/) gem so local builds match production. CI (GitHub Actions) builds the site and checks internal links on every push.
 
+Cloudflare serves the site and keeps files for up to four hours, so every script and stylesheet is linked with the build time in its address (`_includes/head.html`). Don't request a new file's address before the build is live: Cloudflare keeps the "not found" for ten minutes.
+
 ## Repo layout
 
 ~~~~

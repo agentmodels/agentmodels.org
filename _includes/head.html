@@ -22,34 +22,39 @@
   <meta name="theme-color" content="#fdfcfa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1d1d1c" media="(prefers-color-scheme: dark)">
 
-  <link rel="stylesheet" href="{{ '/assets/vendor/merriweather/merriweather.css' | prepend: site.baseurl }}">
-  <link rel="stylesheet" href="{{ '/assets/vendor/katex/katex.min.css' | prepend: site.baseurl }}">
-  <link rel="stylesheet" href="{{ '/assets/vendor/webppl-editor-1.0.5.css' | prepend: site.baseurl }}">
-  <link rel="stylesheet" href="{{ '/assets/vendor/webppl-viz-0.7.10.css' | prepend: site.baseurl }}">
+  {% comment %}
+    Cloudflare and browsers keep a file for up to four hours. The build time in
+    the address makes a new page ask for the files it was built with.
+  {% endcomment %}
+  {% assign build = site.time | date: "?v=%s" %}
+  <link rel="stylesheet" href="{{ '/assets/vendor/merriweather/merriweather.css' | prepend: site.baseurl | append: build }}">
+  <link rel="stylesheet" href="{{ '/assets/vendor/katex/katex.min.css' | prepend: site.baseurl | append: build }}">
+  <link rel="stylesheet" href="{{ '/assets/vendor/webppl-editor-1.0.5.css' | prepend: site.baseurl | append: build }}">
+  <link rel="stylesheet" href="{{ '/assets/vendor/webppl-viz-0.7.10.css' | prepend: site.baseurl | append: build }}">
   {% for stylesheet in page.custom_css %}
-  <link rel="stylesheet" href="{{ stylesheet }}">
+  <link rel="stylesheet" href="{{ stylesheet | append: build }}">
   {% endfor %}
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | prepend: site.baseurl }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | prepend: site.baseurl | append: build }}">
 
   {% comment %}
     Everything is deferred, so the text shows first. The order matters:
     book.js (citations, math, contents) runs before the megabytes of the
     editor, the drawing library and WebPPL.
   {% endcomment %}
-  <script defer src="{{ '/assets/vendor/katex/katex.min.js' | prepend: site.baseurl }}"></script>
-  <script defer src="{{ '/assets/vendor/katex/auto-render.min.js' | prepend: site.baseurl }}"></script>
-  <script defer src="{{ '/assets/js/parse-bibtex.js' | prepend: site.baseurl }}"></script>
-  <script defer src="{{ '/assets/js/book.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/vendor/katex/katex.min.js' | prepend: site.baseurl | append: build }}"></script>
+  <script defer src="{{ '/assets/vendor/katex/auto-render.min.js' | prepend: site.baseurl | append: build }}"></script>
+  <script defer src="{{ '/assets/js/parse-bibtex.js' | prepend: site.baseurl | append: build }}"></script>
+  <script defer src="{{ '/assets/js/book.js' | prepend: site.baseurl | append: build }}"></script>
   {% if page.custom_js %}
   {% for js_file in page.custom_js %}
-  <script defer src="{{ js_file }}"></script>
+  <script defer src="{{ js_file | append: build }}"></script>
   {% endfor %}
-  <script defer src="{{ '/assets/js/webppl.min.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/js/webppl.min.js' | prepend: site.baseurl | append: build }}"></script>
   {% elsif page.layout == 'chapter' %}
-  <script defer src="{{ '/assets/vendor/webppl-editor-1.0.5.js' | prepend: site.baseurl }}"></script>
-  <script defer src="{{ '/assets/js/code-boxes.js' | prepend: site.baseurl }}"></script>
-  <script defer src="{{ '/assets/vendor/webppl-viz-818a17e.js' | prepend: site.baseurl }}"></script>
-  <script defer src="{{ '/assets/js/webppl.min.js' | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/vendor/webppl-editor-1.0.5.js' | prepend: site.baseurl | append: build }}"></script>
+  <script defer src="{{ '/assets/js/code-boxes.js' | prepend: site.baseurl | append: build }}"></script>
+  <script defer src="{{ '/assets/vendor/webppl-viz-818a17e.js' | prepend: site.baseurl | append: build }}"></script>
+  <script defer src="{{ '/assets/js/webppl.min.js' | prepend: site.baseurl | append: build }}"></script>
   {% endif %}
 
 </head>
