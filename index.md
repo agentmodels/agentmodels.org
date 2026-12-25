@@ -5,6 +5,8 @@ title: "Modeling Agents with Probabilistic Programs"
 
 <h1>Modeling Agents with Probabilistic Programs</h1>
 
+<p class="authors">{% include authors.html %}</p>
+
 <img src="/assets/img/maze.png" id="cover" alt="" width="1300" height="848" />
 
 This book describes and implements models of rational agents for (PO)MDPs and Reinforcement Learning. One motivation is to create richer models of human planning, which capture human biases and bounded rationality. 
@@ -25,6 +27,7 @@ For more information about this project, contact [Owain Evans](https://owainevan
 {% if p.is_section %}{% assign part = part | plus: 1 %}{% assign sub = 0 %}{% assign number = part %}{% else %}{% assign sub = sub | plus: 1 %}{% assign number = part | append: '.' | append: sub %}{% endif %}
 <li class="{% if p.is_section %}part{% else %}sub{% endif %}"><a href="{{ site.baseurl }}{{ p.url }}"><span class="number">{{ number }}</span><span class="title">{{ p.title }}</span><span class="about">{{ p.description }}</span></a></li>
 {% endif %}{% endfor %}
+<li class="part"><a href="{{ site.baseurl }}/editor.html"><span class="number"></span><span class="title">Interactive editor</span></a></li>
 </ol>
 
 

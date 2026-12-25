@@ -612,8 +612,33 @@ nav.chapter-nav .chapter-nav-next {
 
 /* First page */
 
+.home .book {
+    display: block;
+}
+
 .home .page-content {
     max-width: 860px;
+}
+
+.home h1 {
+    margin-bottom: 0.3em;
+}
+
+.authors {
+    margin: 0 0 2em;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.authors a {
+    color: inherit;
+    text-decoration-color: var(--line);
+}
+
+.authors a:hover {
+    color: var(--link);
 }
 
 img#cover {
@@ -809,11 +834,6 @@ img#cover {
     .site-header {
         gap: 12px;
         padding: 0 16px;
-    }
-
-    /* The title is right below. */
-    .home .site-title {
-        display: none;
     }
 
     .site-title {

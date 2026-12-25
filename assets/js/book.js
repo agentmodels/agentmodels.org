@@ -167,7 +167,7 @@
     var here = document.querySelector('.contents [aria-current="page"]');
     var headings = Array.from(document.querySelectorAll("#main h2[id], #main h3[id]"))
         .filter(function (heading) { return heading.textContent.trim() !== "Footnotes"; });
-    if (!here || document.body.classList.contains("home") || !headings.length) return;
+    if (!here || !headings.length) return;
 
     var top = Math.min.apply(null, headings.map(function (h) { return +h.tagName[1]; }));
     var list = document.createElement("ol");
@@ -225,6 +225,7 @@
   function setupDrawer() {
     var button = document.getElementById("contents-toggle");
     var contents = document.getElementById("contents");
+    if (!contents) return;  // the first page
     var here = contents.querySelector('[aria-current="page"]');
 
     function set(open) {

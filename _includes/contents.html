@@ -5,7 +5,7 @@
 {% assign sorted_pages = site.pages | sort: "name" %}
 <nav class="contents" id="contents" aria-label="Contents">
   <ol>
-    <li><a href="{{ site.baseurl }}/"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}><span class="number"></span>About this book</a></li>
+    <li><a href="{{ site.baseurl }}/"><span class="number"></span>About this book</a></li>
 {% assign part = 0 %}{% assign sub = 0 %}
 {% for p in sorted_pages %}{% if p.layout == 'chapter' and p.hidden != true and p.status != 'stub' %}
 {% if p.is_section %}{% assign part = part | plus: 1 %}{% assign sub = 0 %}{% assign number = part %}{% else %}{% assign sub = sub | plus: 1 %}{% assign number = part | append: '.' | append: sub %}{% endif %}

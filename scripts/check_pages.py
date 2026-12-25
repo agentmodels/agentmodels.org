@@ -174,6 +174,17 @@ async def contents_open_on_a_phone(page: Page) -> None:
     await expect(contents).not_to_be_visible()
 
 
+async def first_page_says_things_once(page: Page) -> None:
+    await open_page(page, "/")
+    title = page.get_by_text("Modeling Agents with Probabilistic Programs", exact=True)
+    await expect(title).to_have_count(1)
+    assert await page.locator("#contents").count() == 0, "the chapters are listed twice"
+    for name in ("Multi-agent models", "Interactive editor"):
+        await expect(page.locator("a", has_text=name)).to_have_count(1)
+    await page.locator(".toc a", has_text="Multi-agent models").click()
+    await expect(page.locator("#contents")).to_be_visible()
+
+
 async def pages_fit(page: Page) -> None:
     await page.set_viewport_size({"width": 390, "height": 844})
     for path in ["/", "/editor.html", *(f"/chapters/{p.stem}.html" for p in chapters())]:
@@ -214,6 +225,7 @@ CHECKS = [
     editor_keeps_its_example_whole,
     contents_follow_the_reader,
     contents_open_on_a_phone,
+    first_page_says_things_once,
     pages_fit,
     text_is_complete,
 ]

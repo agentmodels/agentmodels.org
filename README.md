@@ -26,7 +26,7 @@ Before pushing, run `scripts/check`: it builds the site, checks its links, runs 
 ## How the site works
 
 - **Chapters** live in `chapters/*.md` (Jekyll/kramdown Markdown). The front matter sets title and description, the file name sets the order. Chapters with `is_section: true` count 1, 2, 3, the others 3.1, 3.2, as the text refers to them. `hidden: true` and `status: stub` keep a page out of the contents.
-- **Contents** (`_includes/contents.html`) stay beside the text; on narrow screens they are a drawer. `assets/js/book.js` adds the sections of the open chapter and marks the one being read.
+- **Contents** (`_includes/contents.html`) stay beside the text; on narrow screens they are a drawer. The first page (`index.md`) has neither them nor the header: it has its own title, authors (`_includes/authors.html`) and list of chapters. `assets/js/book.js` adds the sections of the open chapter and marks the one being read.
 - **Code boxes** (`assets/js/code-boxes.js`): every `~~~~` fenced block becomes an editable WebPPL editor.
     - Boxes run by themselves, one at a time, shortly before they scroll into view. Code containing `???` is an exercise and waits for "run".
     - A reader's changes stay in their browser until "reset". When the book's code of a box changes, old edits of it are ignored.

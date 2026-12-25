@@ -2,13 +2,15 @@
 <html lang="en">
 
   {% include head.html %}
+  {% assign home = false %}{% if page.url == '/' or page.url == '/index.html' %}{% assign home = true %}{% endif %}
 
-  <body{% if page.url == '/' or page.url == '/index.html' %} class="home"{% endif %}>
+  <body{% if home %} class="home"{% endif %}>
 
-    {% include header.html %}
+    {% comment %} The first page has its own title and list of chapters. {% endcomment %}
+    {% unless home %}{% include header.html %}{% endunless %}
 
     <div class="book">
-      {% include contents.html %}
+      {% unless home %}{% include contents.html %}{% endunless %}
       <main class="page-content" id="main">
         {{ content }}
       </main>
