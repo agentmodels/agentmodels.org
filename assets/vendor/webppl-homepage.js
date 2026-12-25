@@ -93048,6 +93048,11 @@ var CodeEditor = React.createClass({
                 var idx = _.findLastIndex(state.results, function (res) {
                   return res.subtype == subtype;
                 });
+                // PATCHED (agentmodels.org): the message may be gone, when the output
+                // was cleared or the box was run again since. Show it anew.
+                if (idx === -1) {
+                  return { results: state.results.concat({ type: 'text', subtype: subtype, message: message, count: 1 }) };
+                }
                 state.results[idx].count += 1;
                 return state;
               });

@@ -213,6 +213,24 @@ def chapters() -> list[pathlib.Path]:
     ]
 
 
+async def cleared_output_starts_a_new_count(page: Page) -> None:
+    # A repeated message adds to the count of the one before. When the output was cleared
+    # in between, the editor looked for a line that was gone and the box failed.
+    for path in ("/chapters/2-webppl.html", "/editor.html"):
+        await open_page(page, path)
+        await page.wait_for_selector(".wpedit button.run")
+        await page.wait_for_timeout(1500)
+        await page.evaluate(
+            "window.output = {clear: () => document.querySelector('.wpedit .clearButton').click()}"
+        )
+        await page.evaluate(SET, [0, "console.warn('same'); output.clear(); console.warn('same'); 'end'"])
+        box = page.locator(".wpedit").first
+        await box.locator("button.run").click()
+        await expect(box.locator(".result pre").last).to_have_text("end")
+        assert await box.locator(".result pre.error").count() == 0, f"a box failed on {path}"
+        assert "same" in await box.locator(".result").inner_text(), f"{path} lost the message"
+
+
 async def files_change_address_with_each_build(page: Page) -> None:
     # Cloudflare and browsers keep a file for up to four hours, so a new page must not
     # ask for its scripts and styles at the address the last build used.
@@ -229,6 +247,7 @@ CHECKS = [
     readers_run_goes_first,
     edits_stay_until_reset,
     typing_survives_an_update,
+    cleared_output_starts_a_new_count,
     files_change_address_with_each_build,
     links_carry_the_code,
     broken_links_show_the_book,

@@ -54,11 +54,13 @@ In `assets/vendor/webppl-editor-1.0.5.js`, the upstream webppl-editor 1.0.5 buil
 
 3. **Typing while a box redraws**. The bundled react-codemirror wrote the text it had at the last redraw back into the editor, so keys pressed since then were lost. The editor's own text is never overwritten.
 
-In `assets/vendor/webppl-homepage.js`, the interactive editor (it bundles its own copies of the editor and of viz, so `editor.html` loads neither of the others), has patch 3 too, and:
+4. **Repeated messages after the output was cleared**. The editor counts a message that repeats the one before it. When the output had been cleared in between (its X, or running the box again), it looked for a line that was gone, and the box failed. It shows the message as a new line instead.
 
-4. **Code from a chapter**. It calls `window.addSentFile` after setting up its files, which takes in what "open in editor" sent.
+In `assets/vendor/webppl-homepage.js`, the interactive editor (it bundles its own copies of the editor and of viz, so `editor.html` loads neither of the others), has patches 3 and 4 too, and:
 
-5. **Button names**. Its buttons say "markdown", "maximize" and "restore" instead of ".md" and arrows, and the block buttons have titles. The button under a code box that shows the WebPPL version and seed has a title in both bundles.
+5. **Code from a chapter**. It calls `window.addSentFile` after setting up its files, which takes in what "open in editor" sent.
+
+6. **Button names**. Its buttons say "markdown", "maximize" and "restore" instead of ".md" and arrows, and the block buttons have titles. The button under a code box that shows the WebPPL version and seed has a title in both bundles.
 
 ## Deployment
 
