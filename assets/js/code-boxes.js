@@ -91,6 +91,8 @@
   function flash(el, label) {
     var before = el.dataset.label || el.textContent;
     el.dataset.label = before;
+    // The buttons beside it stay where they are.
+    el.style.minWidth = el.offsetWidth + "px";
     el.textContent = label;
     clearTimeout(el.timer);
     el.timer = setTimeout(function () { el.textContent = before; }, 1600);

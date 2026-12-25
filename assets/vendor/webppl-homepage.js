@@ -93276,7 +93276,7 @@ var CodeEditor = React.createClass({
       ),
       React.createElement(
         'button',
-        { className: 'drawerButton', onClick: this.toggleMetaDrawer },
+        { className: 'drawerButton', title: 'WebPPL version and random seed', onClick: this.toggleMetaDrawer },
         drawerButtonLabel
       ),
       React.createElement(ResultMetaDrawer, { visible: this.state.showMeta,
@@ -96285,17 +96285,17 @@ var CodeInputBox = React.createClass({
         onChange: this.props.updateCode }),
       React.createElement(
         'button',
-        { className: 'removeBlock', onClick: this.props.removeMe },
+        { className: 'removeBlock', title: 'Remove this block', onClick: this.props.removeMe },
         'x'
       ),
       React.createElement(
         'button',
-        { className: 'moveUp', onClick: this.props.moveUp },
+        { className: 'moveUp', title: 'Move up', onClick: this.props.moveUp },
         '\u25B2'
       ),
       React.createElement(
         'button',
-        { className: 'moveDown', onClick: this.props.moveDown },
+        { className: 'moveDown', title: 'Move down', onClick: this.props.moveDown },
         '\u25BC'
       )
     );
@@ -96338,17 +96338,17 @@ var MarkdownInputBox = React.createClass({
       { className: blockClasses },
       React.createElement(
         'button',
-        { className: 'removeBlock', onClick: this.props.removeMe },
+        { className: 'removeBlock', title: 'Remove this block', onClick: this.props.removeMe },
         'x'
       ),
       React.createElement(
         'button',
-        { className: 'moveUp', onClick: this.props.moveUp },
+        { className: 'moveUp', title: 'Move up', onClick: this.props.moveUp },
         '\u25B2'
       ),
       React.createElement(
         'button',
-        { className: 'moveDown', onClick: this.props.moveDown },
+        { className: 'moveDown', title: 'Move down', onClick: this.props.moveDown },
         '\u25BC'
       ),
       React.createElement('textarea', { onChange: this.handleChange, onFocus: this.onFocus, onBlur: this.onBlur, value: this.state.text }),
@@ -96762,7 +96762,8 @@ var LiterateEditor = React.createClass({
       $(".header, .jumbotron, .marketing, .footer").show();
       $(".panel, .header").removeClass('maximized');
     }
-    var sizeButtonText = this.state.maximized ? '⇙' : '⇗';
+    // PATCHED (agentmodels.org): buttons say what they do.
+    var sizeButtonText = this.state.maximized ? 'restore' : 'maximize';
     return React.createElement(
       'div',
       { className: 'literate-editor' },
@@ -96791,7 +96792,7 @@ var LiterateEditor = React.createClass({
           React.createElement(
             'button',
             { className: 'btn btn-default hidden-xs', onClick: this.toggleMarkdownOutput },
-            '.md'
+            'markdown'
           ),
           React.createElement(
             'button',

@@ -30,12 +30,12 @@ layout: default
 <nav class="chapter-nav" aria-label="Chapter navigation">
   <div class="chapter-nav-prev">
     {% if prev_chapter %}
-    <a href="{{ site.baseurl }}{{ prev_chapter.url }}" rel="prev">&larr; {{ prev_chapter.title }}</a>
+    <a href="{{ site.baseurl }}{{ prev_chapter.url }}" rel="prev">Previous: {{ prev_chapter.title }}</a>
     {% endif %}
   </div>
   <div class="chapter-nav-next">
     {% if next_chapter %}
-    <a href="{{ site.baseurl }}{{ next_chapter.url }}" rel="next">{{ next_chapter.title }} &rarr;</a>
+    <a href="{{ site.baseurl }}{{ next_chapter.url }}" rel="next">Next: {{ next_chapter.title }}</a>
     {% endif %}
   </div>
 </nav>

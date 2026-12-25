@@ -58,6 +58,8 @@ In `assets/vendor/webppl-homepage.js`, the interactive editor (it bundles its ow
 
 4. **Code from a chapter**. It calls `window.addSentFile` after setting up its files, which takes in what "open in editor" sent.
 
+5. **Button names**. Its buttons say "markdown", "maximize" and "restore" instead of ".md" and arrows, and the block buttons have titles. The button under a code box that shows the WebPPL version and seed has a title in both bundles.
+
 ## Deployment
 
 The site is published with GitHub Pages from the `gh-pages` branch — pushing to `gh-pages` deploys. The `Gemfile` pins the [`github-pages`](https://pages.github.com/versions/) gem so local builds match production. CI (GitHub Actions) builds the site and checks internal links on every push.

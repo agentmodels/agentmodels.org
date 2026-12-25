@@ -42721,7 +42721,7 @@ var CodeEditor = React.createClass({
       value: code,
       options: options,
       onChange: comp.props.onChange,
-      codeMirrorInstance: CodeMirror }), React.createElement(RunButton, { status: this.state.execution, clickHandler: this.runCode }), React.createElement('button', { className: _.contains(['running'], this.state.execution) ? 'cancel' : 'cancel hide', onClick: this.cancelRun }, 'cancel'), React.createElement('button', { className: 'drawerButton', onClick: this.toggleMetaDrawer }, drawerButtonLabel), React.createElement(ResultMetaDrawer, { visible: this.state.showMeta,
+      codeMirrorInstance: CodeMirror }), React.createElement(RunButton, { status: this.state.execution, clickHandler: this.runCode }), React.createElement('button', { className: _.contains(['running'], this.state.execution) ? 'cancel' : 'cancel hide', onClick: this.cancelRun }, 'cancel'), React.createElement('button', { className: 'drawerButton', title: 'WebPPL version and random seed', onClick: this.toggleMetaDrawer }, drawerButtonLabel), React.createElement(ResultMetaDrawer, { visible: this.state.showMeta,
       webppl: webpplVersion,
       packages: webpplPackages,
       seed: this.state.seed,
